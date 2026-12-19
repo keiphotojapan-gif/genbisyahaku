@@ -1,0 +1,1037 @@
+<!DOCTYPE html><html lang="ja" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一括写真投稿 | 現美写博</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-red': '#FA553B',
+        'on-accent-red': '#171715',
+        'secondary-gray': '#AAA9A1',
+        'border-gray': '#41413B',
+        'light-primary': '#ECEAE3',
+        'light-on-primary': '#171715',
+        'light-surface': '#171715',
+        'light-on-surface': '#ECEAE3',
+        'light-surface-container': '#1F1F1C',
+        'light-on-surface-container': '#ECEAE3',
+        'light-surface-container-low': '#121210',
+        'light-on-surface-variant': '#AAA9A1',
+        'light-outline': '#41413B',
+        'light-outline-strong': '#ECEAE3',
+        'dark-primary': '#ECEAE3',
+        'dark-on-primary': '#171715',
+        'dark-surface': '#171715',
+        'dark-on-surface': '#ECEAE3',
+        'dark-surface-container': '#1F1F1C',
+        'dark-on-surface-container': '#ECEAE3',
+        'dark-surface-container-low': '#121210',
+        'dark-on-surface-variant': '#AAA9A1',
+        'dark-outline': '#41413B',
+        'dark-outline-strong': '#ECEAE3',
+      },
+      borderRadius: {
+        'photo': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        '5xl': '128px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans JP"', 'sans-serif'],
+        'headline': ['"Noto Serif JP"', 'serif'],
+        'editorial': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans JP"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['144px', { lineHeight: '144px', letterSpacing: '-3px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['96px', { lineHeight: '104px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'editorial-lg': ['40px', { lineHeight: '48px', letterSpacing: '1px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'editorial-sm': ['16px', { lineHeight: '24px', letterSpacing: '2px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'hover-reveal': '240ms',
+        'menu-expand': '320ms',
+        'modal-enter': '400ms',
+        'shared-element-expand': '600ms',
+        'room-transition': '800ms',
+        'cinematic-intro': '1200ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'hover-reveal': '0ms',
+        'menu-expand': '0ms',
+        'modal-enter': '0ms',
+        'shared-element-expand': '0ms',
+        'room-transition': '0ms',
+        'cinematic-intro': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'shared-element-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'room-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'cinematic-intro': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* 現美写博 (GENBI SHAHAKU) — Unified Architectural & Optical Museum Core CSS (V2) */
+:root {
+  --museum-ground: #171715;
+  --museum-ground-low: #121210;
+  --museum-ground-high: #1F1F1C;
+  --museum-ink: #ECEAE3;
+  --museum-ink-muted: #AAA9A1;
+  --museum-hairline: #41413B;
+  --museum-accent: #FA553B;
+  --museum-on-accent: #171715;
+  --museum-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --museum-gutter: clamp(20px, 5.2vw, 88px);
+  --museum-space: clamp(64px, 10vw, 140px);
+  --museum-nav-h: 78px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --museum-nav-h: 66px;
+    --museum-gutter: 19px;
+    --museum-space: 72px;
+  }
+}
+
+html {
+  background-color: var(--museum-ground);
+  color: var(--museum-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--museum-ground);
+  color: var(--museum-ink);
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Continuous vertical architectural guide lines across the entire viewport */
+.museum-arch-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-left: var(--museum-gutter);
+  padding-right: var(--museum-gutter);
+  opacity: 0.2;
+}
+
+@media (max-width: 767px) {
+  .museum-arch-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    opacity: 0.14;
+  }
+}
+
+.museum-arch-col {
+  border-left: 1px solid var(--museum-hairline);
+  height: 100%;
+}
+
+.museum-arch-col:last-child {
+  border-right: 1px solid var(--museum-hairline);
+}
+
+/* Museum Wrapper */
+.museum-wrap {
+  width: 100%;
+  max-width: 1740px;
+  margin-inline: auto;
+  padding-inline: var(--museum-gutter);
+}
+
+/* Eyebrow with accent rule */
+.museum-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: var(--museum-ink-muted);
+  text-transform: uppercase;
+}
+
+.museum-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: var(--museum-accent);
+  flex: none;
+}
+
+.museum-eyebrow strong {
+  color: var(--museum-accent);
+  font-weight: 500;
+}
+
+/* V2 Optical Hero & Viewfinder */
+.museum-hero {
+  position: relative;
+  min-height: calc(1024px - var(--museum-nav-h));
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 100px);
+  padding-block: clamp(24px, 46px, 60px) 42px;
+  isolation: isolate;
+}
+
+.museum-hero-title {
+  font-size: clamp(74px, 11.5vw, 164px);
+  letter-spacing: -0.045em;
+  line-height: 1.01;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.museum-hero-title span {
+  display: block;
+}
+
+.museum-optics {
+  position: absolute;
+  inset: 3% -8% 3% -8%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.museum-optics::before,
+.museum-optics::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 700px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--museum-hairline);
+  border-radius: 50%;
+}
+
+.museum-optics::after {
+  width: 68%;
+  border-style: dashed;
+  opacity: 0.65;
+  transform: translate(-50%, -50%) rotate(var(--dial, 0deg));
+}
+
+.museum-optic-cross {
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--museum-hairline);
+}
+
+.museum-optic-cross::after {
+  content: "";
+  position: absolute;
+  height: 680px;
+  top: -340px;
+  left: 50%;
+  border-left: 1px solid var(--museum-hairline);
+}
+
+.museum-viewfinder {
+  position: relative;
+  width: min(76%, 460px);
+  margin: 0 auto;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 350ms var(--museum-ease);
+}
+
+.museum-viewfinder-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 896 / 1200;
+  overflow: hidden;
+  background: var(--museum-ground-high);
+  box-shadow: 0 0 0 1px var(--museum-hairline);
+}
+
+.museum-viewfinder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 300ms var(--museum-ease), transform 700ms var(--museum-ease);
+}
+
+.museum-viewfinder-frame:hover img {
+  transform: scale(1.02);
+}
+
+.museum-vf-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--museum-ink);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.museum-vf-corner.tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+.museum-vf-corner.tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+.museum-vf-corner.bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; }
+.museum-vf-corner.br { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+
+.museum-vf-label {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.18em;
+}
+
+.museum-hero-index {
+  position: absolute;
+  left: var(--museum-gutter);
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.museum-hero-index .line {
+  width: 45px;
+  height: 1px;
+  background: var(--museum-accent);
+  transform-origin: left;
+  transform: scaleX(var(--reading-progress, 1));
+}
+
+/* Contact Sheet Film Strip */
+.museum-film {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  padding-block: 22px 32px;
+}
+
+.museum-film::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--museum-gutter);
+  right: var(--museum-gutter);
+  height: 1px;
+  background: linear-gradient(90deg, var(--museum-accent) 0 36px, var(--museum-hairline) 36px, transparent 98%);
+}
+
+.museum-film img {
+  width: 100%;
+  height: clamp(68px, 10vw, 138px);
+  object-fit: cover;
+  transition: opacity 250ms var(--museum-ease);
+}
+
+.museum-film a:hover img {
+  opacity: 0.78;
+}
+
+@media (max-width: 1000px) {
+  .museum-hero-title {
+    font-size: clamp(66px, 11vw, 120px);
+  }
+  .museum-viewfinder {
+    width: 88%;
+  }
+}
+
+@media (max-width: 767px) {
+  .museum-hero {
+    min-height: unset;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .museum-hero-title {
+    font-size: clamp(54px, 17.5vw, 96px);
+    letter-spacing: -0.055em;
+  }
+  .museum-hero-title span {
+    display: inline;
+  }
+  .museum-viewfinder {
+    width: 76%;
+  }
+  .museum-hero-index {
+    display: none;
+  }
+  .museum-film {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding-block: 20px 8px;
+  }
+  .museum-film-label {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+}
+
+/* Scroll-driven architectural mask reveal (always visible by default, never stuck at opacity: 0) */
+.museum-reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 720ms var(--museum-ease), transform 720ms var(--museum-ease);
+}
+
+.museum-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.museum-image-mask {
+  clip-path: inset(0 0 8% 0);
+  transition: clip-path 900ms var(--museum-ease), transform 900ms var(--museum-ease);
+}
+
+.is-visible .museum-image-mask,
+.museum-image-mask.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Photo frame hover */
+.museum-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0px;
+  background: var(--museum-ground-high);
+}
+
+.museum-photo-frame img {
+  transition: transform 900ms var(--museum-ease), opacity 350ms var(--museum-ease);
+}
+
+.museum-photo-frame:hover img {
+  transform: scale(1.028);
+  opacity: 0.9;
+}
+
+/* Footer Giant Wordmark */
+.museum-footer-word {
+  font-size: clamp(48px, 19.5vw, 290px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--museum-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--museum-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--museum-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .museum-reveal,
+  .museum-image-mask,
+  .museum-photo-frame img,
+  .museum-viewfinder,
+  .museum-viewfinder-frame img {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .nav-menu-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-menu-open .nav-menu-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .footer-char {
+      display: inline-block;
+      transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .footer-wordmark-hidden .footer-char {
+      transform: translateY(105%);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-accent-red selection:text-on-accent-red">
+  <!-- Continuous 12-column Architectural Museum Guide Lines -->
+  <div class="museum-arch-grid" aria-hidden="true">
+    <div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div>
+    <div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div>
+    <div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div>
+  </div>
+
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GlobalNavigation: Unified Architectural Header -->
+    <header id="global-navigation" data-component-id="global-navigation" data-component-type="navigation" class="sticky top-0 z-50 h-20 bg-dark-surface/90 backdrop-blur-md text-dark-on-surface">
+      <div class="museum-wrap h-full grid grid-cols-[1fr_auto_1fr] items-center gap-sm">
+        <div class="flex items-center justify-self-start">
+          <button type="button" id="global-menu-open" aria-controls="navigation-menu-overlay" aria-expanded="false" class="inline-flex items-center justify-center gap-sm min-h-11 px-lg py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface hover:border-dark-on-surface transition-colors duration-button-press font-label text-label-sm tracking-widest uppercase whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+            <span class="w-4 h-2 border-y border-current" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">MENU</span>
+          </button>
+        </div>
+
+        <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-sm font-display font-bold text-lg tracking-wider text-dark-on-surface hover:text-accent-red transition-colors whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-accent-red shrink-0" aria-hidden="true"></span>
+          <span>現美写博</span>
+          <span class="font-mono text-[10px] tracking-widest uppercase text-dark-on-surface-variant">GENBI SHAHAKU</span>
+        </a>
+
+        <div class="flex items-center justify-self-end gap-xs">
+          <a href="../explore-desktop/ExploreDesktop.html" class="inline-flex items-center justify-center min-h-11 px-lg py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface hover:border-dark-on-surface transition-colors duration-button-press font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">作品探索</a>
+          <a href="../upload-desktop/UploadDesktop.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-lg py-xs rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface hover:bg-accent-red hover:border-accent-red hover:text-on-accent-red transition-colors duration-button-press font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <span>出展</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- NavigationMenu: Full-Screen Staggered Overlay -->
+    <div id="navigation-menu-overlay" data-component-id="navigation-menu" data-component-type="navigation" role="dialog" aria-modal="true" aria-label="美術館ナビゲーションメニュー" hidden class="fixed inset-0 z-[60] bg-dark-surface text-dark-on-surface overflow-y-auto">
+      <div class="min-h-[1024px] max-w-[1440px] mx-auto px-base lg:px-xl py-base lg:py-lg flex flex-col justify-between gap-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between gap-sm">
+          <button type="button" id="global-menu-close" class="inline-flex items-center gap-sm px-lg py-sm rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface hover:bg-dark-surface hover:text-dark-on-surface transition-all duration-button-press font-label text-label-sm tracking-widest uppercase whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            <span>CLOSE</span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-sm px-lg py-xs rounded-full border border-dark-outline">
+            <span class="font-display font-bold text-base tracking-wider">現美写博</span>
+            <span class="w-px h-3.5 bg-dark-outline" aria-hidden="true"></span>
+            <span class="font-editorial text-[11px] tracking-widest uppercase text-dark-on-surface-variant">CONTEMPORARY PHOTOGRAPHY MUSEUM</span>
+          </div>
+
+          <div class="flex items-center gap-xs">
+            <button type="button" id="menu-lang-toggle" class="px-base py-sm rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-all duration-button-press font-mono text-mono-sm whitespace-nowrap">
+              JP / EN
+            </button>
+            <button type="button" id="menu-theme-toggle" class="w-9 h-9 inline-flex items-center justify-center rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-all duration-button-press" aria-label="テーマ切替">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">contrast</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start py-lg">
+          <nav aria-label="全館メニュー" class="lg:col-span-8 flex flex-col divide-y divide-dark-outline border-y border-dark-outline">
+            <a href="../home-desktop/HomeDesktop.html" style="transition-delay: 40ms" class="nav-menu-item group py-md lg:py-lg flex items-baseline justify-between gap-base hover:pl-base transition-all duration-hover-reveal">
+              <div class="flex items-baseline gap-lg">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant group-hover:text-accent-red tabular-nums">01</span>
+                <span class="font-display font-bold text-headline-md lg:text-headline-lg text-dark-on-surface">展示室ホーム</span>
+              </div>
+              <span class="font-editorial text-editorial-sm uppercase tracking-widest text-dark-on-surface-variant group-hover:text-dark-on-surface transition-colors">EXHIBITION HALL →</span>
+            </a>
+            <a href="../explore-desktop/ExploreDesktop.html" style="transition-delay: 80ms" class="nav-menu-item group py-md lg:py-lg flex items-baseline justify-between gap-base hover:pl-base transition-all duration-hover-reveal">
+              <div class="flex items-baseline gap-lg">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant group-hover:text-accent-red tabular-nums">02</span>
+                <span class="font-display font-bold text-headline-md lg:text-headline-lg text-dark-on-surface">作品探索</span>
+              </div>
+              <span class="font-editorial text-editorial-sm uppercase tracking-widest text-dark-on-surface-variant group-hover:text-dark-on-surface transition-colors">ARCHIVE EXPLORE →</span>
+            </a>
+            <a href="../exhibitions-desktop/ExhibitionsDesktop.html" style="transition-delay: 120ms" class="nav-menu-item group py-md lg:py-lg flex items-baseline justify-between gap-base hover:pl-base transition-all duration-hover-reveal">
+              <div class="flex items-baseline gap-lg">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant group-hover:text-accent-red tabular-nums">03</span>
+                <span class="font-display font-bold text-headline-md lg:text-headline-lg text-dark-on-surface">企画展・展覧会一覧</span>
+              </div>
+              <span class="font-editorial text-editorial-sm uppercase tracking-widest text-dark-on-surface-variant group-hover:text-dark-on-surface transition-colors">EXHIBITIONS →</span>
+            </a>
+            <a href="../museum-3d-desktop/Museum3DDesktop.html" style="transition-delay: 160ms" class="nav-menu-item group py-md lg:py-lg flex items-baseline justify-between gap-base hover:pl-base transition-all duration-hover-reveal">
+              <div class="flex items-baseline gap-lg">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant group-hover:text-accent-red tabular-nums">04</span>
+                <span class="font-display font-bold text-headline-md lg:text-headline-lg text-dark-on-surface">3D仮想美術館</span>
+              </div>
+              <span class="font-editorial text-editorial-sm uppercase tracking-widest text-dark-on-surface-variant group-hover:text-dark-on-surface transition-colors">3D GALLERY →</span>
+            </a>
+            <a href="../photographer-profile-desktop/PhotographerProfileDesktop.html" style="transition-delay: 200ms" class="nav-menu-item group py-md lg:py-lg flex items-baseline justify-between gap-base hover:pl-base transition-all duration-hover-reveal">
+              <div class="flex items-baseline gap-lg">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant group-hover:text-accent-red tabular-nums">05</span>
+                <span class="font-display font-bold text-headline-md lg:text-headline-lg text-dark-on-surface">写真家・個人美術館</span>
+              </div>
+              <span class="font-editorial text-editorial-sm uppercase tracking-widest text-dark-on-surface-variant group-hover:text-dark-on-surface transition-colors">PHOTOGRAPHERS →</span>
+            </a>
+            <a href="../upload-desktop/UploadDesktop.html" style="transition-delay: 240ms" class="nav-menu-item group py-md lg:py-lg flex items-baseline justify-between gap-base hover:pl-base transition-all duration-hover-reveal">
+              <div class="flex items-baseline gap-lg">
+                <span class="font-mono text-mono-sm bg-accent-red text-on-accent-red px-xs tabular-nums">06</span>
+                <span class="font-display font-bold text-headline-md lg:text-headline-lg text-dark-on-surface">作品出展・投稿</span>
+              </div>
+              <span class="font-editorial text-editorial-sm uppercase tracking-widest text-dark-on-surface-variant group-hover:text-dark-on-surface transition-colors">SUBMIT WORK →</span>
+            </a>
+          </nav>
+
+          <aside style="transition-delay: 260ms" class="nav-menu-item lg:col-span-4 flex flex-col gap-xl lg:pl-xl lg:border-l border-dark-outline">
+            <div>
+              <p class="font-mono text-mono-sm text-dark-on-surface-variant uppercase tracking-widest mb-base">CURATION &amp; COMMUNITY</p>
+              <ul class="space-y-sm font-body text-body-md text-dark-on-surface/85">
+                <li><a href="../exhibition-editor-desktop/ExhibitionEditorDesktop.html" class="hover:text-dark-on-surface transition-colors">展覧会作成エディター</a></li>
+                <li><a href="../print-shop-desktop/PrintShopDesktop.html" class="hover:text-dark-on-surface transition-colors">プリント収蔵・販売</a></li>
+                <li><a href="../community-desktop/CommunityDesktop.html" class="hover:text-dark-on-surface transition-colors">フォトコンテスト・交流</a></li>
+                <li><a href="../collections-desktop/CollectionsDesktop.html" class="hover:text-dark-on-surface transition-colors">マイコレクション・通知</a></li>
+              </ul>
+            </div>
+            <div class="pt-lg border-t border-dark-outline">
+              <p class="font-mono text-mono-sm text-dark-on-surface-variant uppercase tracking-widest mb-base">ACCOUNT &amp; GOVERNANCE</p>
+              <ul class="space-y-sm font-body text-body-sm text-dark-on-surface-variant">
+                <li><a href="../auth-desktop/AuthDesktop.html" class="hover:text-dark-on-surface transition-colors">ログイン / 会員登録</a></li>
+                <li><a href="../settings-desktop/SettingsDesktop.html" class="hover:text-dark-on-surface transition-colors">プライバシー・EXIF公開設定</a></li>
+                <li><a href="../legal-help-desktop/LegalHelpDesktop.html" class="hover:text-dark-on-surface transition-colors">利用規約・著作権方針・ヘルプ</a></li>
+              </ul>
+            </div>
+            <div class="pt-lg border-t border-dark-outline font-mono text-mono-sm text-dark-on-surface-variant space-y-xs tabular-nums">
+              <p class="text-dark-on-surface">EXHIBITION NO. 001 — 沈黙の輪郭</p>
+              <p>35.6762° N, 139.6503° E · TOKYO</p>
+              <p>NO EDITING · PURE PHOTOGRAPHY ARCHIVE</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="pt-base border-t border-dark-outline flex flex-wrap items-center justify-between gap-sm font-mono text-mono-sm text-dark-on-surface-variant">
+          <span>世界を、写真で展示する。</span>
+          <span>© 2026 GENBI SHAHAKU</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1 museum-wrap pt-lg pb-2xl flex flex-col gap-2xl">
+      <!-- Contextual Task Flow Bar -->
+      <div class="pb-lg border-b border-dark-outline flex flex-wrap items-center justify-between gap-base">
+        <div class="flex flex-wrap items-center gap-md sm:gap-lg min-w-0">
+          <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-xs min-h-11 font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">展示室へ戻る</span>
+          </a>
+          <span class="hidden sm:inline-block w-px h-5 bg-dark-outline"></span>
+          <div class="flex items-center gap-sm">
+            <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">一括写真投稿</span>
+            <span class="font-mono text-mono-sm bg-accent-red text-on-accent-red px-sm py-xs whitespace-nowrap" data-design-text-token="mono-sm">BATCH ARCHIVE</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="inline-flex border border-dark-outline rounded-full overflow-hidden">
+            <a href="../upload-desktop/UploadDesktop.html" class="inline-flex items-center min-h-11 px-md py-xs bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">通常投稿</a>
+            <a href="#top" class="inline-flex items-center min-h-11 px-md py-xs bg-dark-on-surface text-dark-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">一括投稿</a>
+          </div>
+          <button type="button" id="theme-toggle" class="inline-flex items-center justify-center w-11 h-11 min-h-11 rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors shrink-0" aria-label="照明切替" data-component-id="button-icon" data-component-type="button" data-component-variant="icon">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TOP DROPZONE & SUMMARY BAR -->
+      <section class="border border-dashed border-dark-outline bg-dark-surface-container-low p-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-lg">
+        <div class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-[28px] text-dark-on-surface" aria-hidden="true">collections</span>
+          <div>
+            <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">複数作品をまとめてアップロード</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">
+              JPEG / PNG / WebP（1ファイル最大50MB）をドラッグ＆ドロップ。編集処理は行わず、オリジナル比率のまま展示準備を行います。
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-md">
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-lg py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors font-label text-label-sm whitespace-nowrap">
+            <span data-design-text-token="label-sm">ファイルを追加選択</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+
+        <!-- LEFT: UPLOAD QUEUE WITH ALL 6 STATES -->
+        <section class="lg:col-span-8 flex flex-col gap-base">
+          <div class="flex flex-wrap items-center justify-between gap-base border-b border-dark-outline pb-md">
+            <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">アップロードキュー（6件）</h2>
+            <div class="flex flex-wrap items-center gap-md font-mono text-mono-sm tabular-nums text-dark-on-surface-variant">
+              <span data-design-text-token="mono-sm">成功: 1</span>
+              <span data-design-text-token="mono-sm">転送中: 1</span>
+              <span data-design-text-token="mono-sm">処理中: 1</span>
+              <span data-design-text-token="mono-sm">エラー: 3</span>
+            </div>
+          </div>
+
+          <div class="divide-y divide-dark-outline border border-dark-outline bg-dark-surface-container">
+
+            <!-- STATE 1: 成功 (Success) -->
+            <article class="p-lg grid grid-cols-1 sm:grid-cols-12 gap-base items-center">
+              <div class="sm:col-span-2 flex justify-center bg-dark-surface p-xs">
+                <img src="images/image_1.png" alt="IMG_4012_tokyo.jpg" class="h-20 w-auto object-contain rounded-photo">
+              </div>
+              <div class="sm:col-span-7 flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-mono text-mono-sm px-sm py-xs bg-dark-on-surface/10 text-dark-on-surface border border-dark-outline whitespace-nowrap" data-design-text-token="mono-sm">成功 · 公開準備完了</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14.2 MB / 3:4</span>
+                </div>
+                <p class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">IMG_4012_tokyo.jpg</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EXIF取得済み: Leica M11 Monochrom / 35mm</p>
+              </div>
+              <div class="sm:col-span-3 flex sm:justify-end gap-sm">
+                <button type="button" class="min-h-11 font-label text-label-sm px-md py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors whitespace-nowrap" data-design-text-token="label-sm">個別編集</button>
+              </div>
+            </article>
+
+            <!-- STATE 2: アップロード中 (Uploading with Progress & Cancel) -->
+            <article class="p-lg grid grid-cols-1 sm:grid-cols-12 gap-base items-center">
+              <div class="sm:col-span-2 flex justify-center bg-dark-surface p-xs">
+                <img src="images/image_2.png" alt="IMG_4018_iceland.jpg" class="h-20 w-auto object-contain rounded-photo opacity-80">
+              </div>
+              <div class="sm:col-span-7 flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-mono text-mono-sm px-sm py-xs border border-dark-outline text-dark-on-surface whitespace-nowrap tabular-nums" data-design-text-token="mono-sm">アップロード中 68%</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18.6 MB / 2:3</span>
+                </div>
+                <p class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">IMG_4018_iceland.jpg</p>
+                <div class="w-full bg-dark-outline h-1 mt-xs">
+                  <div class="bg-accent-red h-1 w-2/3"></div>
+                </div>
+              </div>
+              <div class="sm:col-span-3 flex sm:justify-end gap-sm">
+                <button type="button" class="min-h-11 font-label text-label-sm px-md py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors whitespace-nowrap" data-design-text-token="label-sm">中断</button>
+              </div>
+            </article>
+
+            <!-- STATE 3: 処理中 (Processing EXIF & Color Profile) -->
+            <article class="p-lg grid grid-cols-1 sm:grid-cols-12 gap-base items-center">
+              <div class="sm:col-span-2 flex justify-center bg-dark-surface p-xs">
+                <img src="images/image_3.png" alt="IMG_4021_paris.jpg" class="h-20 w-auto object-contain rounded-photo">
+              </div>
+              <div class="sm:col-span-7 flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-mono text-mono-sm px-sm py-xs bg-dark-surface-container-low border border-dark-outline text-dark-on-surface whitespace-nowrap" data-design-text-token="mono-sm">処理中 · EXIF解析</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11.4 MB / 3:2</span>
+                </div>
+                <p class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">IMG_4021_paris.jpg</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">カラープロファイルと撮影情報を検証しています…</p>
+              </div>
+              <div class="sm:col-span-3 flex sm:justify-end">
+                <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">hourglass_top</span>
+              </div>
+            </article>
+
+            <!-- STATE 4: 失敗 (Failed with Retry) -->
+            <article class="p-lg grid grid-cols-1 sm:grid-cols-12 gap-base items-center border-l-2 border-accent-red">
+              <div class="sm:col-span-2 flex justify-center bg-dark-surface p-xs">
+                <img src="images/image_4.png" alt="IMG_4025_berlin.jpg" class="h-20 w-auto object-contain rounded-photo opacity-60">
+              </div>
+              <div class="sm:col-span-7 flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-mono text-mono-sm px-sm py-xs bg-accent-red text-on-accent-red whitespace-nowrap" data-design-text-token="mono-sm">失敗 · 通信エラー</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">16.0 MB / 16:9</span>
+                </div>
+                <p class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">IMG_4025_berlin.jpg</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">ネットワーク接続が中断されました。再試行してください。</p>
+              </div>
+              <div class="sm:col-span-3 flex sm:justify-end gap-sm">
+                <button type="button" class="retry-btn min-h-11 font-label text-label-sm px-md py-xs rounded-full bg-accent-red text-on-accent-red hover:bg-dark-on-surface hover:text-dark-surface transition-colors whitespace-nowrap" data-design-text-token="label-sm">再試行</button>
+              </div>
+            </article>
+
+            <!-- STATE 5: 容量超過 (File Too Large) -->
+            <article class="p-lg grid grid-cols-1 sm:grid-cols-12 gap-base items-center border-l-2 border-accent-red">
+              <div class="sm:col-span-2 flex justify-center items-center h-20 bg-dark-surface-container-low border border-dark-outline">
+                <span class="material-symbols-outlined text-[24px] text-dark-on-surface-variant" aria-hidden="true">sd_card_alert</span>
+              </div>
+              <div class="sm:col-span-7 flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-mono text-mono-sm px-sm py-xs bg-accent-red text-on-accent-red whitespace-nowrap" data-design-text-token="mono-sm">容量超過</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">74.8 MB (上限 50 MB)</span>
+                </div>
+                <p class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">IMG_4030_archive.tiff</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">1ファイルあたりの上限50MBを超えています。</p>
+              </div>
+              <div class="sm:col-span-3 flex sm:justify-end">
+                <button type="button" class="min-h-11 font-label text-label-sm px-md py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors whitespace-nowrap" data-design-text-token="label-sm">リストから削除</button>
+              </div>
+            </article>
+
+            <!-- STATE 6: 未対応形式 (Unsupported Format) -->
+            <article class="p-lg grid grid-cols-1 sm:grid-cols-12 gap-base items-center border-l-2 border-accent-red">
+              <div class="sm:col-span-2 flex justify-center items-center h-20 bg-dark-surface-container-low border border-dark-outline">
+                <span class="material-symbols-outlined text-[24px] text-dark-on-surface-variant" aria-hidden="true">block</span>
+              </div>
+              <div class="sm:col-span-7 flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-mono text-mono-sm px-sm py-xs bg-accent-red text-on-accent-red whitespace-nowrap" data-design-text-token="mono-sm">未対応形式</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">.DNG (RAW)</span>
+                </div>
+                <p class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">IMG_4033_raw.dng</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">現美写博はRAW現像機能を搭載していないため、現像済みJPEG/PNG/WebPをアップロードしてください。</p>
+              </div>
+              <div class="sm:col-span-3 flex sm:justify-end">
+                <button type="button" class="min-h-11 font-label text-label-sm px-md py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors whitespace-nowrap" data-design-text-token="label-sm">リストから削除</button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- RIGHT: BATCH METADATA DEFAULTS -->
+        <aside class="lg:col-span-4 bg-dark-surface-container border border-dark-outline p-6 flex flex-col gap-6">
+          <div class="border-b border-dark-outline pb-4">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">BATCH SETTINGS</span>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface mt-1" data-design-text-token="headline-sm">一括適用メタデータ</h2>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">追加する展覧会</span>
+            <select class="w-full min-h-11 px-4 py-2 rounded-sm bg-dark-surface text-dark-on-surface border border-dark-outline font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+              <option>企画展「沈黙の輪郭」</option>
+              <option>常設展「光とコンクリート」</option>
+              <option>展覧会に追加しない</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">共通著作権設定</span>
+            <select class="w-full min-h-11 px-4 py-2 rounded-sm bg-dark-surface text-dark-on-surface border border-dark-outline font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+              <option>All Rights Reserved</option>
+              <option>CC BY-NC-ND 4.0</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">共通公開範囲</span>
+            <select class="w-full min-h-11 px-4 py-2 rounded-sm bg-dark-surface text-dark-on-surface border border-dark-outline font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+              <option>全体公開（美術館収蔵）</option>
+              <option>限定公開（URLのみ）</option>
+              <option>下書きとして保存</option>
+            </select>
+          </label>
+
+          <label class="inline-flex items-center gap-3 cursor-pointer pt-1 min-h-11">
+            <input type="checkbox" class="w-4 h-4 rounded-sm border-dark-outline bg-dark-surface text-accent-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">全作品のGPS位置情報を一括非公開にする</span>
+          </label>
+
+          <div class="flex flex-col gap-3 pt-4 border-t border-dark-outline">
+            <button type="button" id="batch-publish-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-11 inline-flex items-center justify-center px-6 py-3 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 whitespace-nowrap transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+              <span data-design-text-token="label-lg">準備完了の作品を一括公開</span>
+            </button>
+            <button type="button" id="batch-draft-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-11 inline-flex items-center justify-center px-6 py-3 rounded-full bg-transparent text-dark-on-surface border border-dark-outline font-label text-label-lg hover:border-dark-on-surface whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+              <span data-design-text-token="label-lg">すべて下書き保存</span>
+            </button>
+          </div>
+          <div id="batch-status-panel" hidden class="border border-accent-red bg-dark-surface p-4 flex flex-col gap-3">
+            <p id="batch-status-text" class="font-mono text-mono-sm text-accent-red" data-design-text-token="mono-sm">BATCH PUBLISHED // 準備完了の作品を公開しました</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="../exhibition-editor-desktop/ExhibitionEditorDesktop.html" class="min-h-11 inline-flex items-center px-4 py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm whitespace-nowrap">展覧会エディターへ</a>
+              <a href="../photographer-profile-desktop/PhotographerProfileDesktop.html" class="min-h-11 inline-flex items-center px-4 py-2 rounded-full border border-dark-outline text-dark-on-surface font-label text-label-sm whitespace-nowrap">個人美術館へ</a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- MuseumFooter: Continuous Architectural Footer -->
+    <footer id="museum-footer" data-component-id="museum-footer" data-component-type="footer" class="museum-wrap bg-dark-surface mt-16 pb-8">
+      <div class="border-t border-dark-outline flex flex-wrap items-center justify-between gap-sm pt-4 font-mono text-mono-sm text-dark-on-surface-variant">
+        <span>GENBI SHAHAKU · CONTEMPORARY PHOTOGRAPHY MUSEUM</span>
+        <div class="flex items-center gap-lg">
+          <a href="../legal-help-desktop/LegalHelpDesktop.html" class="hover:text-accent-red transition-colors">著作権・ヘルプ</a>
+          <a href="#top" class="inline-flex items-center gap-xs border-b border-dark-on-surface-variant pb-0.5 hover:text-accent-red hover:border-accent-red transition-colors">TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function initMuseumShell() {
+      const menuOverlay = document.getElementById('navigation-menu-overlay');
+      const openBtn = document.getElementById('global-menu-open');
+      const closeBtn = document.getElementById('global-menu-close');
+      const themeBtn = document.getElementById('menu-theme-toggle');
+
+      const openMenu = () => {
+        if (!menuOverlay) return;
+        menuOverlay.hidden = false;
+        requestAnimationFrame(() => menuOverlay.classList.add('nav-menu-open'));
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeMenu = () => {
+        if (!menuOverlay) return;
+        menuOverlay.classList.remove('nav-menu-open');
+        setTimeout(() => { menuOverlay.hidden = true; }, 220);
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      };
+
+      if (openBtn) openBtn.addEventListener('click', openMenu);
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (menuOverlay) {
+        menuOverlay.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMenu);
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOverlay && !menuOverlay.hidden) closeMenu();
+      });
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+      }
+    })();
+
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+
+    document.querySelectorAll('.retry-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('article');
+        if (!row) return;
+        row.classList.remove('border-l-2', 'border-accent-red');
+        const badge = row.querySelector('span.bg-accent-red');
+        if (badge) {
+          badge.className = 'font-mono text-mono-sm px-sm py-xs bg-light-primary/10 dark:bg-dark-primary/10 text-light-primary dark:text-dark-primary border border-light-outline-strong dark:border-dark-outline-strong whitespace-nowrap';
+          badge.textContent = '成功 · 公開準備完了';
+        }
+        btn.textContent = '個別編集';
+        btn.className = 'font-label text-label-sm px-sm py-xs rounded-sm border border-light-outline dark:border-dark-outline whitespace-nowrap';
+      });
+    });
+
+    const batchPublishBtn = document.getElementById('batch-publish-btn');
+    const batchDraftBtn = document.getElementById('batch-draft-btn');
+    const batchStatusPanel = document.getElementById('batch-status-panel');
+    const batchStatusText = document.getElementById('batch-status-text');
+    if (batchPublishBtn && batchStatusPanel && batchStatusText) {
+      batchPublishBtn.addEventListener('click', () => {
+        batchStatusText.textContent = 'BATCH PUBLISHED // 準備完了の作品を公開しました';
+        batchStatusPanel.hidden = false;
+      });
+    }
+    if (batchDraftBtn && batchStatusPanel && batchStatusText) {
+      batchDraftBtn.addEventListener('click', () => {
+        batchStatusText.textContent = 'BATCH DRAFT SAVED // すべての作品を下書き保存しました';
+        batchStatusPanel.hidden = false;
+      });
+    }
+
+    (function initMuseumFooterMotion() {
+      const footer = document.getElementById('museum-footer');
+      const container = document.getElementById('footer-wordmark-container');
+      const chars = document.querySelectorAll('[data-footer-char]');
+      if (!footer || !container || !chars.length) return;
+
+      if ('IntersectionObserver' in window) {
+        container.classList.add('footer-wordmark-hidden');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              container.classList.remove('footer-wordmark-hidden');
+              io.disconnect();
+            }
+          });
+        }, { threshold: 0.15 });
+        io.observe(container);
+      }
+
+      footer.addEventListener('pointermove', (e) => {
+        const rect = footer.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        chars.forEach((ch, idx) => {
+          const factor = (idx - 1.5) * 10;
+          ch.style.transform = `translate3d(${nx * factor}px, ${Math.abs(nx) * -8}px, 0)`;
+        });
+      });
+
+      footer.addEventListener('pointerleave', () => {
+        chars.forEach((ch) => {
+          ch.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
