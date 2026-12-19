@@ -1,0 +1,888 @@
+<!DOCTYPE html><html lang="ja" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#171715">
+  <title>現美写博 — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-red': '#FA553B',
+        'on-accent-red': '#171715',
+        'secondary-gray': '#AAA9A1',
+        'border-gray': '#41413B',
+        'light-primary': '#ECEAE3',
+        'light-on-primary': '#171715',
+        'light-surface': '#171715',
+        'light-on-surface': '#ECEAE3',
+        'light-surface-container': '#1F1F1C',
+        'light-on-surface-container': '#ECEAE3',
+        'light-surface-container-low': '#121210',
+        'light-on-surface-variant': '#AAA9A1',
+        'light-outline': '#41413B',
+        'light-outline-strong': '#ECEAE3',
+        'dark-primary': '#ECEAE3',
+        'dark-on-primary': '#171715',
+        'dark-surface': '#171715',
+        'dark-on-surface': '#ECEAE3',
+        'dark-surface-container': '#1F1F1C',
+        'dark-on-surface-container': '#ECEAE3',
+        'dark-surface-container-low': '#121210',
+        'dark-on-surface-variant': '#AAA9A1',
+        'dark-outline': '#41413B',
+        'dark-outline-strong': '#ECEAE3',
+      },
+      borderRadius: {
+        'photo': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        '5xl': '128px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans JP"', 'sans-serif'],
+        'headline': ['"Noto Serif JP"', 'serif'],
+        'editorial': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans JP"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['144px', { lineHeight: '144px', letterSpacing: '-3px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['96px', { lineHeight: '104px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'editorial-lg': ['40px', { lineHeight: '48px', letterSpacing: '1px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'editorial-sm': ['16px', { lineHeight: '24px', letterSpacing: '2px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'hover-reveal': '240ms',
+        'menu-expand': '320ms',
+        'modal-enter': '400ms',
+        'shared-element-expand': '600ms',
+        'room-transition': '800ms',
+        'cinematic-intro': '1200ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'hover-reveal': '0ms',
+        'menu-expand': '0ms',
+        'modal-enter': '0ms',
+        'shared-element-expand': '0ms',
+        'room-transition': '0ms',
+        'cinematic-intro': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'shared-element-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'room-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'cinematic-intro': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* 現美写博 (GENBI SHAHAKU) — Unified Architectural & Optical Museum Core CSS (V2) */
+:root {
+  --museum-ground: #171715;
+  --museum-ground-low: #121210;
+  --museum-ground-high: #1F1F1C;
+  --museum-ink: #ECEAE3;
+  --museum-ink-muted: #AAA9A1;
+  --museum-hairline: #41413B;
+  --museum-accent: #FA553B;
+  --museum-on-accent: #171715;
+  --museum-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --museum-gutter: clamp(20px, 5.2vw, 88px);
+  --museum-space: clamp(64px, 10vw, 140px);
+  --museum-nav-h: 78px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --museum-nav-h: 66px;
+    --museum-gutter: 19px;
+    --museum-space: 72px;
+  }
+}
+
+html {
+  background-color: var(--museum-ground);
+  color: var(--museum-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--museum-ground);
+  color: var(--museum-ink);
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Continuous vertical architectural guide lines across the entire viewport */
+.museum-arch-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-left: var(--museum-gutter);
+  padding-right: var(--museum-gutter);
+  opacity: 0.2;
+}
+
+@media (max-width: 767px) {
+  .museum-arch-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    opacity: 0.14;
+  }
+}
+
+.museum-arch-col {
+  border-left: 1px solid var(--museum-hairline);
+  height: 100%;
+}
+
+.museum-arch-col:last-child {
+  border-right: 1px solid var(--museum-hairline);
+}
+
+/* Museum Wrapper */
+.museum-wrap {
+  width: 100%;
+  max-width: 1740px;
+  margin-inline: auto;
+  padding-inline: var(--museum-gutter);
+}
+
+/* Eyebrow with accent rule */
+.museum-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: var(--museum-ink-muted);
+  text-transform: uppercase;
+}
+
+.museum-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: var(--museum-accent);
+  flex: none;
+}
+
+.museum-eyebrow strong {
+  color: var(--museum-accent);
+  font-weight: 500;
+}
+
+/* V2 Optical Hero & Viewfinder */
+.museum-hero {
+  position: relative;
+  min-height: calc(884px - var(--museum-nav-h));
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 100px);
+  padding-block: clamp(24px, 39px, 60px) 42px;
+  isolation: isolate;
+}
+
+.museum-hero-title {
+  font-size: clamp(74px, 11.5vw, 164px);
+  letter-spacing: -0.045em;
+  line-height: 1.01;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.museum-hero-title span {
+  display: block;
+}
+
+.museum-optics {
+  position: absolute;
+  inset: 3% -8% 3% -8%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.museum-optics::before,
+.museum-optics::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 700px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--museum-hairline);
+  border-radius: 50%;
+}
+
+.museum-optics::after {
+  width: 68%;
+  border-style: dashed;
+  opacity: 0.65;
+  transform: translate(-50%, -50%) rotate(var(--dial, 0deg));
+}
+
+.museum-optic-cross {
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--museum-hairline);
+}
+
+.museum-optic-cross::after {
+  content: "";
+  position: absolute;
+  height: 680px;
+  top: -340px;
+  left: 50%;
+  border-left: 1px solid var(--museum-hairline);
+}
+
+.museum-viewfinder {
+  position: relative;
+  width: min(76%, 460px);
+  margin: 0 auto;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 350ms var(--museum-ease);
+}
+
+.museum-viewfinder-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 896 / 1200;
+  overflow: hidden;
+  background: var(--museum-ground-high);
+  box-shadow: 0 0 0 1px var(--museum-hairline);
+}
+
+.museum-viewfinder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 300ms var(--museum-ease), transform 700ms var(--museum-ease);
+}
+
+.museum-viewfinder-frame:hover img {
+  transform: scale(1.02);
+}
+
+.museum-vf-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--museum-ink);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.museum-vf-corner.tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+.museum-vf-corner.tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+.museum-vf-corner.bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; }
+.museum-vf-corner.br { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+
+.museum-vf-label {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.18em;
+}
+
+.museum-hero-index {
+  position: absolute;
+  left: var(--museum-gutter);
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.museum-hero-index .line {
+  width: 45px;
+  height: 1px;
+  background: var(--museum-accent);
+  transform-origin: left;
+  transform: scaleX(var(--reading-progress, 1));
+}
+
+/* Contact Sheet Film Strip */
+.museum-film {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  padding-block: 22px 32px;
+}
+
+.museum-film::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--museum-gutter);
+  right: var(--museum-gutter);
+  height: 1px;
+  background: linear-gradient(90deg, var(--museum-accent) 0 36px, var(--museum-hairline) 36px, transparent 98%);
+}
+
+.museum-film img {
+  width: 100%;
+  height: clamp(68px, 10vw, 138px);
+  object-fit: cover;
+  transition: opacity 250ms var(--museum-ease);
+}
+
+.museum-film a:hover img {
+  opacity: 0.78;
+}
+
+@media (max-width: 1000px) {
+  .museum-hero-title {
+    font-size: clamp(66px, 11vw, 120px);
+  }
+  .museum-viewfinder {
+    width: 88%;
+  }
+}
+
+@media (max-width: 767px) {
+  .museum-hero {
+    min-height: unset;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .museum-hero-title {
+    font-size: clamp(54px, 17.5vw, 96px);
+    letter-spacing: -0.055em;
+  }
+  .museum-hero-title span {
+    display: inline;
+  }
+  .museum-viewfinder {
+    width: 76%;
+  }
+  .museum-hero-index {
+    display: none;
+  }
+  .museum-film {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding-block: 20px 8px;
+  }
+  .museum-film-label {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+}
+
+/* Scroll-driven architectural mask reveal (always visible by default, never stuck at opacity: 0) */
+.museum-reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 720ms var(--museum-ease), transform 720ms var(--museum-ease);
+}
+
+.museum-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.museum-image-mask {
+  clip-path: inset(0 0 8% 0);
+  transition: clip-path 900ms var(--museum-ease), transform 900ms var(--museum-ease);
+}
+
+.is-visible .museum-image-mask,
+.museum-image-mask.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Photo frame hover */
+.museum-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0px;
+  background: var(--museum-ground-high);
+}
+
+.museum-photo-frame img {
+  transition: transform 900ms var(--museum-ease), opacity 350ms var(--museum-ease);
+}
+
+.museum-photo-frame:hover img {
+  transform: scale(1.028);
+  opacity: 0.9;
+}
+
+/* Footer Giant Wordmark */
+.museum-footer-word {
+  font-size: clamp(48px, 19.5vw, 290px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--museum-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--museum-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--museum-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .museum-reveal,
+  .museum-image-mask,
+  .museum-photo-frame img,
+  .museum-viewfinder,
+  .museum-viewfinder-frame img {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .nav-menu-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-menu-open .nav-menu-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-accent-red selection:text-on-accent-red">
+  <!-- Continuous 4-column Mobile Architectural Guide Lines -->
+  <div class="museum-arch-grid" aria-hidden="true">
+    <div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div>
+  </div>
+
+  <div class="relative z-10 min-h-dvh flex flex-col">
+
+    <!-- Mobile GlobalNavigation: V2 Sticky Bar -->
+    <header id="global-navigation" data-component-id="global-navigation" data-component-type="navigation" class="sticky top-0 z-50 h-16 bg-dark-surface/90 backdrop-blur-md text-dark-on-surface">
+      <div class="museum-wrap h-full grid grid-cols-[1fr_auto_1fr] items-center gap-xs">
+        <div class="flex items-center justify-self-start">
+          <button type="button" id="global-menu-open" aria-controls="navigation-menu-overlay" aria-expanded="false" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors font-label text-label-sm tracking-widest uppercase whitespace-nowrap">
+            <span class="w-3.5 h-2 border-y border-current" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">MENU</span>
+          </button>
+        </div>
+
+        <a href="#top" class="inline-flex items-center gap-xs font-display font-bold text-base tracking-wider text-dark-on-surface whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-accent-red shrink-0" aria-hidden="true"></span>
+          <span>現美写博</span>
+        </a>
+
+        <div class="flex items-center justify-self-end">
+          <a href="../upload-mobile/UploadMobile.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface hover:bg-accent-red hover:border-accent-red hover:text-on-accent-red transition-colors font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">出展 ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile NavigationMenu Overlay -->
+    <div id="navigation-menu-overlay" data-component-id="navigation-menu" data-component-type="navigation" role="dialog" aria-modal="true" hidden class="fixed inset-0 z-[60] bg-dark-surface text-dark-on-surface overflow-y-auto p-base flex flex-col justify-between gap-xl">
+      <div class="flex items-center justify-between">
+        <div class="museum-eyebrow">GENBI SHAHAKU / INDEX</div>
+        <button type="button" id="global-menu-close" class="inline-flex items-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-outline text-dark-on-surface font-label text-label-sm uppercase tracking-widest">
+          CLOSE ×
+        </button>
+      </div>
+
+      <nav aria-label="モバイル全館メニュー" class="flex flex-col divide-y divide-dark-outline border-y border-dark-outline">
+        <a href="#top" style="transition-delay: 40ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-medium text-headline-sm text-dark-on-surface">01 / 展示室ホーム</span>
+          <span class="font-mono text-mono-sm text-accent-red">↗</span>
+        </a>
+        <a href="../explore-mobile/ExploreMobile.html" style="transition-delay: 80ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-medium text-headline-sm text-dark-on-surface">02 / 作品探索</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">↗</span>
+        </a>
+        <a href="../exhibitions-desktop/ExhibitionsDesktop.html" style="transition-delay: 110ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-medium text-headline-sm text-dark-on-surface">03 / 展覧会</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">↗</span>
+        </a>
+        <a href="../museum-3d-mobile/Museum3DMobile.html" style="transition-delay: 140ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-medium text-headline-sm text-dark-on-surface">04 / 3D仮想美術館</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">↗</span>
+        </a>
+        <a href="../photographer-profile-mobile/PhotographerProfileMobile.html" style="transition-delay: 170ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-medium text-headline-sm text-dark-on-surface">05 / 個人美術館</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">↗</span>
+        </a>
+        <a href="../upload-mobile/UploadMobile.html" style="transition-delay: 200ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-medium text-headline-sm text-dark-on-surface">06 / 写真を出展</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">↗</span>
+        </a>
+      </nav>
+
+      <div class="font-mono text-mono-sm text-dark-on-surface-variant flex justify-between">
+        <span>世界を、写真で展示する。</span>
+        <span>© 2026 GENBI</span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1">
+      <!-- V2 Mobile Optical Hero Section -->
+      <section id="hero" data-component-id="optical-hero" data-component-type="hero" class="museum-hero museum-wrap">
+        <div class="relative z-10">
+          <div class="museum-eyebrow"><strong>001</strong> / OPEN DIGITAL MUSEUM</div>
+          <h1 class="museum-hero-title font-display text-dark-on-surface my-4" aria-label="現美写博">
+            <span>現美</span><span>写博</span>
+          </h1>
+          <div class="font-mono text-mono-sm tracking-widest uppercase text-dark-on-surface leading-snug max-w-[280px]">
+            CONTEMPORARY<br>PHOTOGRAPHY<br>MUSEUM.
+          </div>
+          <p class="font-headline text-headline-sm text-dark-on-surface my-4">
+            世界を、写真で展示する。
+          </p>
+          <div class="flex flex-wrap gap-xs">
+            <a href="../explore-mobile/ExploreMobile.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface hover:bg-accent-red hover:border-accent-red hover:text-on-accent-red transition-colors font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">作品を鑑賞する <span aria-hidden="true">↗</span></a>
+            <a href="../upload-mobile/UploadMobile.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">写真を出展する <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="relative self-stretch flex items-center justify-center min-w-0 pt-4">
+          <div class="museum-optics" aria-hidden="true">
+            <div class="museum-optic-cross"></div>
+          </div>
+          <span class="museum-vf-label font-mono text-[9px] text-dark-on-surface-variant uppercase">OPTICAL ARCHIVE / FRAME</span>
+          <figure class="museum-viewfinder" id="viewfinder">
+            <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=042" class="museum-viewfinder-frame" id="hero-frame">
+              <img src="images/image_1.png" alt="雨後の表参道" fetchpriority="high">
+              <i class="museum-vf-corner tl" aria-hidden="true"></i>
+              <i class="museum-vf-corner tr" aria-hidden="true"></i>
+              <i class="museum-vf-corner bl" aria-hidden="true"></i>
+              <i class="museum-vf-corner br" aria-hidden="true"></i>
+            </a>
+            <figcaption class="flex items-start justify-between gap-xs mt-sm">
+              <div>
+                <div class="font-mono text-[10px] text-dark-on-surface-variant uppercase" id="hero-no">FRAME 01 / 06</div>
+                <strong class="font-body text-body-sm text-dark-on-surface" id="hero-title">雨後の表参道</strong>
+              </div>
+              <div class="flex gap-xs">
+                <button type="button" data-hero="-1" aria-label="前の写真" class="w-9 h-9 rounded-full border border-dark-outline grid place-items-center text-dark-on-surface">←</button>
+                <button type="button" data-hero="1" aria-label="次の写真" class="w-9 h-9 rounded-full border border-dark-outline grid place-items-center text-dark-on-surface">→</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Mobile Contact Sheet -->
+      <div class="museum-film museum-wrap" data-component-id="contact-sheet">
+        <div class="museum-film-label">
+          <div class="museum-eyebrow">CONTACT SHEET</div>
+          <div class="font-mono text-[10px] text-dark-on-surface-variant mt-xs">01 — 04 / ARCHIVE</div>
+        </div>
+        <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=042" class="min-w-0 block">
+          <img src="images/image_1.png" alt="雨後の表参道" loading="lazy">
+          <span class="block font-mono text-[9px] text-dark-on-surface-variant mt-xs">01 / 都市</span>
+        </a>
+        <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=043" class="min-w-0 block">
+          <img src="images/image_2.png" alt="光の幾何学 #04" loading="lazy">
+          <span class="block font-mono text-[9px] text-dark-on-surface-variant mt-xs">02 / 建築</span>
+        </a>
+        <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=044" class="min-w-0 block">
+          <img src="images/image_3.png" alt="玄武の沈黙" loading="lazy">
+          <span class="block font-mono text-[9px] text-dark-on-surface-variant mt-xs">03 / 自然</span>
+        </a>
+        <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=047" class="min-w-0 block">
+          <img src="images/image_4.png" alt="水平線の呼吸" loading="lazy">
+          <span class="block font-mono text-[9px] text-dark-on-surface-variant mt-xs">04 / 自然</span>
+        </a>
+      </div>
+
+      <div class="museum-wrap">
+        <!-- Mobile Section 01: Current Exhibition -->
+        <section class="pt-16 museum-reveal">
+          <div class="flex flex-wrap justify-between items-end gap-sm mb-6">
+            <div>
+              <div class="museum-eyebrow"><strong>01 / CURRENT EXHIBITION</strong></div>
+              <h2 class="font-headline font-semibold text-headline-lg-mobile text-dark-on-surface mt-2">現在開催中の企画展</h2>
+            </div>
+            <a href="../exhibitions-desktop/ExhibitionsDesktop.html" class="font-body text-body-sm border-b border-dark-on-surface-variant pb-0.5">展覧会一覧 ↗</a>
+          </div>
+
+          <a href="../exhibition-detail-desktop/ExhibitionDetailDesktop.html" class="block">
+            <div class="museum-photo-frame">
+              <img src="images/image_5.png" alt="光が差し込むコンクリートの展示室" class="w-full h-auto" loading="lazy">
+            </div>
+            <div class="flex justify-between items-center font-mono text-[10px] text-dark-on-surface-variant mt-2">
+              <span>EXHIBITION 001</span>
+              <span>LIGHT / ARCHITECTURE</span>
+            </div>
+          </a>
+          <div class="mt-4">
+            <span class="font-mono text-[10px] text-dark-on-surface-variant uppercase">FEATURED EXHIBITION · SAMPLE</span>
+            <h3 class="font-headline font-semibold text-headline-md text-dark-on-surface my-2">沈黙の輪郭<br>光と建築の記憶</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant mb-4">
+              建築と自然光が交差する瞬間。輪郭、静寂、余白をめぐる写真の展示。
+            </p>
+            <a href="../exhibition-detail-desktop/ExhibitionDetailDesktop.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-outline text-dark-on-surface font-label text-label-sm">展覧会を鑑賞する ↗</a>
+          </div>
+        </section>
+
+        <!-- Mobile Section 02: Curated Archive -->
+        <section class="pt-16 museum-reveal">
+          <div class="flex flex-wrap justify-between items-end gap-sm mb-6">
+            <div>
+              <div class="museum-eyebrow"><strong>02 / CURATED ARCHIVE</strong></div>
+              <h2 class="font-headline font-semibold text-headline-lg-mobile text-dark-on-surface mt-2">光をめぐる視点</h2>
+            </div>
+            <a href="../explore-mobile/ExploreMobile.html" class="font-body text-body-sm border-b border-dark-on-surface-variant pb-0.5">すべての作品 ↗</a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-3 gap-y-5 items-start">
+            <article class="col-span-2">
+              <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=047" class="museum-photo-frame block">
+                <img src="images/image_4.png" alt="水平線の呼吸" class="w-full h-auto" loading="lazy">
+              </a>
+              <div class="flex justify-between items-start gap-xs mt-2">
+                <div>
+                  <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=047" class="font-body text-body-md font-semibold text-dark-on-surface">水平線の呼吸</a>
+                  <span class="block font-body text-[11px] text-dark-on-surface-variant">中村 悠太 · 自然</span>
+                </div>
+                <button type="button" data-save="047" aria-label="水平線の呼吸を保存" aria-pressed="false" class="w-9 h-9 rounded-full text-lg text-dark-on-surface">♡</button>
+              </div>
+            </article>
+
+            <article class="col-span-1">
+              <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=042" class="museum-photo-frame block">
+                <img src="images/image_1.png" alt="雨後の表参道" class="w-full h-auto" loading="lazy">
+              </a>
+              <div class="flex justify-between items-start gap-xs mt-2">
+                <div>
+                  <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=042" class="font-body text-body-md font-semibold text-dark-on-surface">雨後の表参道</a>
+                  <span class="block font-body text-[11px] text-dark-on-surface-variant">高橋 凛 · 都市</span>
+                </div>
+                <button type="button" data-save="042" aria-label="雨後の表参道を保存" aria-pressed="false" class="w-8 h-8 rounded-full text-lg text-dark-on-surface">♡</button>
+              </div>
+            </article>
+
+            <article class="col-span-1">
+              <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=045" class="museum-photo-frame block">
+                <img src="images/image_6.png" alt="障子の陰翳" class="w-full h-auto" loading="lazy">
+              </a>
+              <div class="flex justify-between items-start gap-xs mt-2">
+                <div>
+                  <a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=045" class="font-body text-body-md font-semibold text-dark-on-surface">障子の陰翳</a>
+                  <span class="block font-body text-[11px] text-dark-on-surface-variant">藤田 美咲 · 建築</span>
+                </div>
+                <button type="button" data-save="045" aria-label="障子の陰翳を保存" aria-pressed="false" class="w-8 h-8 rounded-full text-lg text-dark-on-surface">♡</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Mobile Section 03: Featured Photographer -->
+        <section class="pt-16 museum-reveal">
+          <div class="flex flex-wrap justify-between items-end gap-sm mb-6">
+            <div>
+              <div class="museum-eyebrow"><strong>03 / FEATURED PHOTOGRAPHER</strong></div>
+              <h2 class="font-headline font-semibold text-headline-lg-mobile text-dark-on-surface mt-2">写真家の視点</h2>
+            </div>
+            <a href="../photographer-profile-mobile/PhotographerProfileMobile.html" class="font-body text-body-sm border-b border-dark-on-surface-variant pb-0.5">個人美術館へ ↗</a>
+          </div>
+
+          <a href="../photographer-profile-mobile/PhotographerProfileMobile.html" class="block">
+            <img src="images/image_7.png" alt="佐藤 健一" class="w-full max-h-[420px] object-contain object-left" loading="lazy">
+          </a>
+          <div class="mt-4">
+            <div class="font-mono text-[10px] text-dark-on-surface-variant uppercase">PHOTOGRAPHER 001 / SAMPLE PROFILE</div>
+            <h3 class="font-headline font-semibold text-headline-lg-mobile text-dark-on-surface my-2">佐藤 健一</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant mb-4">
+              現代建築と自然光の対話。写真に刻まれる空間の記憶をたどる。
+            </p>
+            <a href="../photographer-profile-mobile/PhotographerProfileMobile.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-outline text-dark-on-surface font-label text-label-sm">個人美術館へ ↗</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Mobile FullMuseumFooter -->
+    <footer id="museum-footer" data-component-id="museum-footer" data-component-type="footer" class="museum-wrap bg-dark-surface mt-16 pt-8 pb-6">
+      <div>
+        <div class="museum-eyebrow"><strong>OPEN ARCHIVE</strong> / 次の展覧会へ</div>
+        <h2 class="font-display font-bold text-display-lg-mobile leading-tight text-dark-on-surface my-4">
+          次の展示は、<br>あなたの視点。
+        </h2>
+        <div class="flex flex-wrap gap-xs mb-8">
+          <a href="../upload-mobile/UploadMobile.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface font-label text-label-sm">作品を出展する ↗</a>
+          <a href="../explore-mobile/ExploreMobile.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-outline text-dark-on-surface font-label text-label-sm">作品を鑑賞する ↗</a>
+        </div>
+        <nav class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-body-sm text-dark-on-surface-variant" aria-label="モバイルフッターメニュー">
+          <a href="../explore-mobile/ExploreMobile.html">作品探索</a>
+          <a href="../exhibitions-desktop/ExhibitionsDesktop.html">展覧会</a>
+          <a href="../museum-3d-mobile/Museum3DMobile.html">3D仮想美術館</a>
+          <a href="../photographer-profile-mobile/PhotographerProfileMobile.html">個人美術館</a>
+          <a href="../upload-mobile/UploadMobile.html">写真を出展</a>
+          <a href="../legal-help-desktop/LegalHelpDesktop.html">ヘルプ・著作権</a>
+        </nav>
+      </div>
+
+      <div class="museum-footer-word font-display text-dark-on-surface mt-8 pb-2 select-none" aria-label="現美写博">
+        <span>現</span><span>美</span><span>写</span><span>博</span>
+      </div>
+
+      <div class="border-t border-dark-outline flex flex-wrap items-center justify-between gap-xs pt-3 font-mono text-[10px] text-dark-on-surface-variant">
+        <span>GENBI SHAHAKU</span>
+        <a href="#top" class="border-b border-dark-on-surface-variant pb-0.5">TOP ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="d18118c11b9564b6===../../images/photo_tokyo_rain.jpg|||fa1f487e3b221890===../../images/photo_paris_shadow.jpg|||f7125de7129bdb6a===../../images/photo_iceland_basalt.jpg|||411c93cc49c3b295===../../images/photo_naoshima_sea.jpg|||431a5eb51ea4f6b4===../../images/photo_kyoto_wood.jpg|||4f8e9a8cfea9ddc7===../../images/photo_berlin_night.jpg">
+    (function () {
+      const heroWorks = [
+        { id: '042', title: '雨後の表参道', src: 'https://lh3.googleusercontent.com/aida/ALJJyrD8M8vCGsIKZ3xzJTymdUnf1zNGdbcmZamehd5H4EnnbDuZv8BgGU-1m5mfA0FuSDZwAF09LhPYL92C7yMVbn5o2MJw2GuhJzYAmDghRsPa1_MZjGac77IHTPkJU7unEiad03eKINE7aq6If4lxt5z6eAFT0rSUtKQaaSq1w8ORL2dOUU9QwCJZPzJKlXkjWeb_2LO2RxZsTESMoSCNewYXeI5Nh6uSpO6BFbvHVZqD91VWau2yNbSE238' },
+        { id: '043', title: '光の幾何学 #04', src: 'https://lh3.googleusercontent.com/aida/ALJJyrDtkQKHULNvtJ9EfdsO32sgPGsal2rq8sVh2Vt6DtoZ0cDXtu-E2LRTX5i6O6XeDNVSshCihX93w1XGgyY9Fciwsfnhun6pKZ5DZVFs4txIaL5A_L1KoOf9ifnvBRH10R1UgE2Z1x_Z_lC1mDFRSvRP7x0DZmYOM9XNE0D0asBsx17cHchdyNL2Vr00XEI1MbaG6vRqW_zKAjFRQVfFt6cY3PPZrYVEnG8SxJQZ6nxujDpuR1Ha8aum8itPvQ' },
+        { id: '044', title: '玄武の沈黙', src: 'https://lh3.googleusercontent.com/aida/ALJJyrCLzNn8qPU2M6SPCKHCWcWtgwTagkFv8yoroTuJD6t8SrupAocnh9KEEzDzyOMJ7D9aZnIr2kOou0gv7dWmkpp7wvyv144qLS1FRq0C0kfyzaEB91mFY2Nrzz6eTmeVkZKEph1tzPaIj6RP8jNPBjhEb_P5i2yMfzFVreSL-5Dgu9xp5rhYrLCcIXYOfVDg6Yv95fr3ukUG8lfOKQHBMQMohfJbLCbrne4OaseDZBIPOhgcnC3wYorqlFfAPdch' },
+        { id: '047', title: '水平線の呼吸', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAzbjoB7gQ2yNfm565n3P7C7vIv-_YobAjO167Jqri7tDcRO7tC0aBR1xivYx6ds9FayRhNAzKXwL56itW17wtd72ScefKPCvH2tz5cF8ihwdIPeAnyXKKncyW9vUu6nafaP41bDuUdGH5_LVHYuCPOapjnpa1lH5I5h8p0KKpuDRGi9FfgYKNkMwx1dB0E68kIFTPwyyz08cNTXxM8D-cLvZNnaF1smO1MoQ1_TCL5xRS2WswIipxaeM_wlw' },
+        { id: '045', title: '障子の陰翳', src: 'https://lh3.googleusercontent.com/aida/ALJJyrCpAvZb6pR_aRRgEa6yqB0Tm-w3dWlFLp4hN-rn0UsYsxZ_Lr9T9KrZJg3DW8yEh6mDF2rr9yWCc9J639Ni5b2g1vGkZSIGWYQPPqoLrW8T6cw2Rsrdu87Q4y6Pb_NDi-yY9UMKR8xQtB1kxdKmW_0WNGOCE8z8PnkDvR-6TTlsOgOuyZmtOSxXigL35I3nFM4abq5gAcaIreOnChX69cQhwiWm_fxofmAiGcscMTAziq_4hQVHH3MEng' },
+        { id: '046', title: '夜の輪郭', src: 'https://lh3.googleusercontent.com/aida/ALJJyrCwcgwT7vR2A78GvUls4eQXvwdZCMOyte_VS6UTBhvIqj9iKO5QHuMvCm26AzVjn-9TnYXnojOZ9gkpzcEg0e28DwJfQxRIBvVeh8ZnK6mAnVHyt5hUDKxb8xkqKhrcfmWqQoYz3wqwAIH5ZRNR9BH6oD6lCz8e1aSF-2CzVxR-3wJnzIY8JJlpwmpSmMZJ6Ifs-UepSF-K665u5l8p5dBh-5nt5xJl5DSPTM5h3dptPeUZucK36vJad7nXfA' }
+      ];
+      let heroIndex = 0;
+
+      const openBtn = document.getElementById('global-menu-open');
+      const closeBtn = document.getElementById('global-menu-close');
+      const overlay = document.getElementById('navigation-menu-overlay');
+      const toggleMenu = (show) => {
+        if (!overlay) return;
+        overlay.hidden = !show;
+        overlay.classList.toggle('nav-menu-open', show);
+        if (openBtn) openBtn.setAttribute('aria-expanded', String(show));
+        document.body.style.overflow = show ? 'hidden' : '';
+      };
+      if (openBtn) openBtn.addEventListener('click', () => toggleMenu(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleMenu(false));
+
+      document.querySelectorAll('[data-hero]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          heroIndex = (heroIndex + Number(btn.dataset.hero) + heroWorks.length) % heroWorks.length;
+          const w = heroWorks[heroIndex];
+          const frame = document.getElementById('hero-frame');
+          const img = frame.querySelector('img');
+          frame.href = '../artwork-detail-mobile/ArtworkDetailMobile.html?work=' + w.id;
+          img.src = w.src;
+          img.alt = w.title;
+          document.getElementById('hero-no').textContent = 'FRAME ' + String(heroIndex + 1).padStart(2, '0') + ' / 06';
+          document.getElementById('hero-title').textContent = w.title;
+        });
+      });
+
+      let saved = new Set();
+      try { saved = new Set(JSON.parse(localStorage.getItem('genbi-saved') || '[]')); } catch {}
+      const syncHearts = () => {
+        document.querySelectorAll('[data-save]').forEach((btn) => {
+          const isSaved = saved.has(btn.dataset.save);
+          btn.setAttribute('aria-pressed', String(isSaved));
+          btn.textContent = isSaved ? '♥' : '♡';
+          btn.classList.toggle('text-accent-red', isSaved);
+        });
+      };
+      syncHearts();
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-save]');
+        if (!btn) return;
+        const id = btn.dataset.save;
+        saved.has(id) ? saved.delete(id) : saved.add(id);
+        try { localStorage.setItem('genbi-saved', JSON.stringify([...saved])); } catch {}
+        syncHearts();
+      });
+
+      const reveals = document.querySelectorAll('.museum-reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+
+
+</body></html>
