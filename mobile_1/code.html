@@ -1,0 +1,759 @@
+<!DOCTYPE html><html lang="ja" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写真投稿 (Mobile) | 現美写博</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-red': '#FA553B',
+        'on-accent-red': '#171715',
+        'secondary-gray': '#AAA9A1',
+        'border-gray': '#41413B',
+        'light-primary': '#ECEAE3',
+        'light-on-primary': '#171715',
+        'light-surface': '#171715',
+        'light-on-surface': '#ECEAE3',
+        'light-surface-container': '#1F1F1C',
+        'light-on-surface-container': '#ECEAE3',
+        'light-surface-container-low': '#121210',
+        'light-on-surface-variant': '#AAA9A1',
+        'light-outline': '#41413B',
+        'light-outline-strong': '#ECEAE3',
+        'dark-primary': '#ECEAE3',
+        'dark-on-primary': '#171715',
+        'dark-surface': '#171715',
+        'dark-on-surface': '#ECEAE3',
+        'dark-surface-container': '#1F1F1C',
+        'dark-on-surface-container': '#ECEAE3',
+        'dark-surface-container-low': '#121210',
+        'dark-on-surface-variant': '#AAA9A1',
+        'dark-outline': '#41413B',
+        'dark-outline-strong': '#ECEAE3',
+      },
+      borderRadius: {
+        'photo': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        '5xl': '128px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans JP"', 'sans-serif'],
+        'headline': ['"Noto Serif JP"', 'serif'],
+        'editorial': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans JP"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['144px', { lineHeight: '144px', letterSpacing: '-3px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['96px', { lineHeight: '104px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'editorial-lg': ['40px', { lineHeight: '48px', letterSpacing: '1px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'editorial-sm': ['16px', { lineHeight: '24px', letterSpacing: '2px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'hover-reveal': '240ms',
+        'menu-expand': '320ms',
+        'modal-enter': '400ms',
+        'shared-element-expand': '600ms',
+        'room-transition': '800ms',
+        'cinematic-intro': '1200ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'hover-reveal': '0ms',
+        'menu-expand': '0ms',
+        'modal-enter': '0ms',
+        'shared-element-expand': '0ms',
+        'room-transition': '0ms',
+        'cinematic-intro': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'shared-element-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'room-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'cinematic-intro': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* 現美写博 (GENBI SHAHAKU) — Unified Architectural & Optical Museum Core CSS (V2) */
+:root {
+  --museum-ground: #171715;
+  --museum-ground-low: #121210;
+  --museum-ground-high: #1F1F1C;
+  --museum-ink: #ECEAE3;
+  --museum-ink-muted: #AAA9A1;
+  --museum-hairline: #41413B;
+  --museum-accent: #FA553B;
+  --museum-on-accent: #171715;
+  --museum-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --museum-gutter: clamp(20px, 5.2vw, 88px);
+  --museum-space: clamp(64px, 10vw, 140px);
+  --museum-nav-h: 78px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --museum-nav-h: 66px;
+    --museum-gutter: 19px;
+    --museum-space: 72px;
+  }
+}
+
+html {
+  background-color: var(--museum-ground);
+  color: var(--museum-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--museum-ground);
+  color: var(--museum-ink);
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Continuous vertical architectural guide lines across the entire viewport */
+.museum-arch-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-left: var(--museum-gutter);
+  padding-right: var(--museum-gutter);
+  opacity: 0.2;
+}
+
+@media (max-width: 767px) {
+  .museum-arch-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    opacity: 0.14;
+  }
+}
+
+.museum-arch-col {
+  border-left: 1px solid var(--museum-hairline);
+  height: 100%;
+}
+
+.museum-arch-col:last-child {
+  border-right: 1px solid var(--museum-hairline);
+}
+
+/* Museum Wrapper */
+.museum-wrap {
+  width: 100%;
+  max-width: 1740px;
+  margin-inline: auto;
+  padding-inline: var(--museum-gutter);
+}
+
+/* Eyebrow with accent rule */
+.museum-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: var(--museum-ink-muted);
+  text-transform: uppercase;
+}
+
+.museum-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: var(--museum-accent);
+  flex: none;
+}
+
+.museum-eyebrow strong {
+  color: var(--museum-accent);
+  font-weight: 500;
+}
+
+/* V2 Optical Hero & Viewfinder */
+.museum-hero {
+  position: relative;
+  min-height: calc(884px - var(--museum-nav-h));
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 100px);
+  padding-block: clamp(24px, 39px, 60px) 42px;
+  isolation: isolate;
+}
+
+.museum-hero-title {
+  font-size: clamp(74px, 11.5vw, 164px);
+  letter-spacing: -0.045em;
+  line-height: 1.01;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.museum-hero-title span {
+  display: block;
+}
+
+.museum-optics {
+  position: absolute;
+  inset: 3% -8% 3% -8%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.museum-optics::before,
+.museum-optics::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 700px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--museum-hairline);
+  border-radius: 50%;
+}
+
+.museum-optics::after {
+  width: 68%;
+  border-style: dashed;
+  opacity: 0.65;
+  transform: translate(-50%, -50%) rotate(var(--dial, 0deg));
+}
+
+.museum-optic-cross {
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--museum-hairline);
+}
+
+.museum-optic-cross::after {
+  content: "";
+  position: absolute;
+  height: 680px;
+  top: -340px;
+  left: 50%;
+  border-left: 1px solid var(--museum-hairline);
+}
+
+.museum-viewfinder {
+  position: relative;
+  width: min(76%, 460px);
+  margin: 0 auto;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 350ms var(--museum-ease);
+}
+
+.museum-viewfinder-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 896 / 1200;
+  overflow: hidden;
+  background: var(--museum-ground-high);
+  box-shadow: 0 0 0 1px var(--museum-hairline);
+}
+
+.museum-viewfinder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 300ms var(--museum-ease), transform 700ms var(--museum-ease);
+}
+
+.museum-viewfinder-frame:hover img {
+  transform: scale(1.02);
+}
+
+.museum-vf-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--museum-ink);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.museum-vf-corner.tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+.museum-vf-corner.tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+.museum-vf-corner.bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; }
+.museum-vf-corner.br { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+
+.museum-vf-label {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.18em;
+}
+
+.museum-hero-index {
+  position: absolute;
+  left: var(--museum-gutter);
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.museum-hero-index .line {
+  width: 45px;
+  height: 1px;
+  background: var(--museum-accent);
+  transform-origin: left;
+  transform: scaleX(var(--reading-progress, 1));
+}
+
+/* Contact Sheet Film Strip */
+.museum-film {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  padding-block: 22px 32px;
+}
+
+.museum-film::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--museum-gutter);
+  right: var(--museum-gutter);
+  height: 1px;
+  background: linear-gradient(90deg, var(--museum-accent) 0 36px, var(--museum-hairline) 36px, transparent 98%);
+}
+
+.museum-film img {
+  width: 100%;
+  height: clamp(68px, 10vw, 138px);
+  object-fit: cover;
+  transition: opacity 250ms var(--museum-ease);
+}
+
+.museum-film a:hover img {
+  opacity: 0.78;
+}
+
+@media (max-width: 1000px) {
+  .museum-hero-title {
+    font-size: clamp(66px, 11vw, 120px);
+  }
+  .museum-viewfinder {
+    width: 88%;
+  }
+}
+
+@media (max-width: 767px) {
+  .museum-hero {
+    min-height: unset;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .museum-hero-title {
+    font-size: clamp(54px, 17.5vw, 96px);
+    letter-spacing: -0.055em;
+  }
+  .museum-hero-title span {
+    display: inline;
+  }
+  .museum-viewfinder {
+    width: 76%;
+  }
+  .museum-hero-index {
+    display: none;
+  }
+  .museum-film {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding-block: 20px 8px;
+  }
+  .museum-film-label {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+}
+
+/* Scroll-driven architectural mask reveal (always visible by default, never stuck at opacity: 0) */
+.museum-reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 720ms var(--museum-ease), transform 720ms var(--museum-ease);
+}
+
+.museum-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.museum-image-mask {
+  clip-path: inset(0 0 8% 0);
+  transition: clip-path 900ms var(--museum-ease), transform 900ms var(--museum-ease);
+}
+
+.is-visible .museum-image-mask,
+.museum-image-mask.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Photo frame hover */
+.museum-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0px;
+  background: var(--museum-ground-high);
+}
+
+.museum-photo-frame img {
+  transition: transform 900ms var(--museum-ease), opacity 350ms var(--museum-ease);
+}
+
+.museum-photo-frame:hover img {
+  transform: scale(1.028);
+  opacity: 0.9;
+}
+
+/* Footer Giant Wordmark */
+.museum-footer-word {
+  font-size: clamp(48px, 19.5vw, 290px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--museum-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--museum-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--museum-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .museum-reveal,
+  .museum-image-mask,
+  .museum-photo-frame img,
+  .museum-viewfinder,
+  .museum-viewfinder-frame img {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .nav-menu-item { opacity: 0; transform: translateY(18px); transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-menu-open .nav-menu-item { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-accent-red selection:text-on-accent-red">
+  <!-- Continuous 4-column Mobile Architectural Guide Lines -->
+  <div class="museum-arch-grid" aria-hidden="true">
+    <div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div><div class="museum-arch-col"></div>
+  </div>
+
+  <div class="relative z-10 min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile GlobalNavigation: Unified Architectural Header -->
+    <header id="global-navigation" data-component-id="global-navigation" data-component-type="navigation" class="sticky top-0 z-50 h-16 bg-dark-surface/90 backdrop-blur-md text-dark-on-surface">
+      <div class="museum-wrap h-full grid grid-cols-[1fr_auto_1fr] items-center gap-xs">
+        <div class="flex items-center justify-self-start">
+          <button type="button" id="global-menu-open" aria-controls="navigation-menu-overlay" aria-expanded="false" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors font-label text-label-sm tracking-widest uppercase whitespace-nowrap">
+            <span class="w-3.5 h-2 border-y border-current" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">MENU</span>
+          </button>
+        </div>
+
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-xs font-display font-bold text-base tracking-wider text-dark-on-surface whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-accent-red shrink-0" aria-hidden="true"></span>
+          <span>現美写博</span>
+        </a>
+
+        <div class="flex items-center justify-self-end">
+          <a href="../upload-mobile/UploadMobile.html" class="inline-flex items-center justify-center gap-xs min-h-11 px-base py-xs rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface hover:bg-accent-red hover:border-accent-red hover:text-on-accent-red transition-colors font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">出展 ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile NavigationMenu Overlay -->
+    <div id="navigation-menu-overlay" data-component-id="navigation-menu" data-component-type="navigation" role="dialog" aria-modal="true" hidden class="fixed inset-0 z-[60] bg-dark-surface text-dark-on-surface overflow-y-auto p-base flex flex-col justify-between gap-xl">
+      <div class="flex items-center justify-between">
+        <button type="button" id="global-menu-close" class="inline-flex items-center gap-xs px-base py-xs rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface font-label text-label-sm uppercase tracking-widest">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+          <span>CLOSE</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <button type="button" id="mobile-theme-toggle" class="w-9 h-9 inline-flex items-center justify-center rounded-full border border-dark-outline text-dark-on-surface" aria-label="テーマ切替">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">contrast</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="モバイル全館メニュー" class="flex flex-col divide-y divide-dark-outline border-y border-dark-outline">
+        <a href="../home-mobile/HomeMobile.html" style="transition-delay: 40ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-bold text-headline-sm text-dark-on-surface">01 / 展示室ホーム</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">→</span>
+        </a>
+        <a href="../explore-mobile/ExploreMobile.html" style="transition-delay: 80ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-bold text-headline-sm text-dark-on-surface">02 / 作品探索</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">→</span>
+        </a>
+        <a href="../museum-3d-mobile/Museum3DMobile.html" style="transition-delay: 120ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-bold text-headline-sm text-dark-on-surface">03 / 3D仮想美術館</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">→</span>
+        </a>
+        <a href="../photographer-profile-mobile/PhotographerProfileMobile.html" style="transition-delay: 160ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-bold text-headline-sm text-dark-on-surface">04 / 写真家・個人美術館</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">→</span>
+        </a>
+        <a href="#top" style="transition-delay: 200ms" class="nav-menu-item py-md flex items-baseline justify-between">
+          <span class="font-display font-bold text-headline-sm text-dark-on-surface">05 / 作品出展</span>
+          <span class="font-mono text-mono-sm text-accent-red">→</span>
+        </a>
+      </nav>
+
+      <div class="font-mono text-mono-sm text-dark-on-surface-variant flex justify-between">
+        <span>世界を、写真で展示する。</span>
+        <span>© 2026 GENBI</span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1 pt-md pb-24 flex flex-col">
+      <div class="museum-wrap pb-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between border-b border-dark-outline pb-sm">
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">作品を投稿</h1>
+          <span class="font-mono text-mono-sm bg-accent-red text-on-accent-red px-sm py-xs" data-design-text-token="mono-sm">NO EDIT</span>
+        </div>
+
+        <!-- Original Ratio Policy -->
+        <div class="border-l-2 border-accent-red pl-md py-xs">
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            写真編集・トリミング機能はありません。オリジナルの色彩と構図のまま展示されます。
+          </p>
+        </div>
+
+        <!-- Preview -->
+        <div class="bg-dark-surface-container border border-dark-outline p-md flex flex-col items-center gap-sm">
+          <img id="mobile-upload-preview" src="images/image_1.png" alt="アップロードプレビュー" class="max-h-[300px] w-auto object-contain rounded-photo">
+          <div class="w-full flex flex-wrap items-center justify-between gap-sm">
+            <span id="mobile-upload-meta" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">IMG_4012_tokyo.jpg · 14.2 MB (3:4)</span>
+            <button id="mobile-upload-cycle" type="button" class="min-h-11 px-md py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors font-mono text-mono-sm whitespace-nowrap">別の写真を選択</button>
+          </div>
+        </div>
+
+        <div id="mobile-upload-status" hidden class="border-l-2 border-accent-red bg-dark-surface-container px-md py-sm font-mono text-mono-sm"></div>
+
+        <!-- Form -->
+        <form class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">作品タイトル</span>
+            <input type="text" value="雨後の表参道" class="w-full min-h-11 px-md py-sm rounded-sm bg-dark-surface-container border border-dark-outline font-body text-body-md text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">作品解説</span>
+            <textarea rows="3" class="w-full px-md py-sm rounded-sm bg-dark-surface-container border border-dark-outline font-body text-body-sm text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">夕立直後の表参道にて撮影。</textarea>
+          </label>
+
+          <label class="flex items-center justify-between gap-sm min-h-11 py-sm border-y border-dark-outline">
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">撮影場所（GPS）を公開する</span>
+            <input type="checkbox" checked class="rounded-sm border-dark-outline text-accent-red focus:ring-accent-red bg-dark-surface-container">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">公開範囲</span>
+            <select class="w-full min-h-11 px-md py-sm rounded-sm bg-dark-surface-container border border-dark-outline font-body text-body-md text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red">
+              <option>全体公開</option>
+              <option>限定公開</option>
+              <option>下書き保存</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-2 gap-sm pt-sm">
+            <button id="mobile-upload-draft" type="button" class="min-h-11 py-xs rounded-full border border-dark-outline text-dark-on-surface hover:bg-dark-on-surface hover:text-dark-surface transition-colors font-label text-label-sm" data-design-text-token="label-sm">下書き保存</button>
+            <button id="mobile-upload-publish" type="button" class="min-h-11 py-xs rounded-full border border-dark-on-surface bg-dark-on-surface text-dark-surface hover:bg-accent-red hover:border-accent-red hover:text-on-accent-red transition-colors font-label text-label-sm" data-design-text-token="label-sm">公開する</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Mobile MuseumFooter -->
+      <footer id="museum-footer" data-component-id="museum-footer" data-component-type="footer" class="museum-wrap bg-dark-surface mt-16 pb-8">
+      <div class="border-t border-dark-outline flex flex-wrap items-center justify-between gap-sm pt-4 font-mono text-mono-sm text-dark-on-surface-variant">
+        <span>GENBI SHAHAKU · CONTEMPORARY PHOTOGRAPHY MUSEUM</span>
+        <div class="flex items-center gap-lg">
+          <a href="../legal-help-desktop/LegalHelpDesktop.html" class="hover:text-accent-red transition-colors">著作権・ヘルプ</a>
+          <a href="#top" class="inline-flex items-center gap-xs border-b border-dark-on-surface-variant pb-0.5 hover:text-accent-red hover:border-accent-red transition-colors">TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="モバイルナビゲーション" class="fixed bottom-0 inset-x-0 z-40 bg-dark-surface border-t border-dark-outline px-base py-sm grid grid-cols-4 gap-xs text-center">
+      <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center gap-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">museum</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">展示室</span>
+      </a>
+      <a href="../explore-mobile/ExploreMobile.html" class="flex flex-col items-center gap-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">探索</span>
+      </a>
+      <a href="#top" class="flex flex-col items-center gap-xs text-accent-red">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">出展</span>
+      </a>
+      <a href="../photographer-profile-mobile/PhotographerProfileMobile.html" class="flex flex-col items-center gap-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">美術館</span>
+      </a>
+    </nav>
+  </div>
+  <script data-stitch-original-script="137ca6e3c6649bb9===../../images/photo_tokyo_rain.jpg|||82e5c276a5b7a300===../../images/photo_kyoto_wood.jpg|||dd1206474ad05ff9===../../images/photo_naoshima_sea.jpg">
+    (function initMobileShell() {
+      const mBtn = document.getElementById('mobile-theme-toggle');
+      if (mBtn) mBtn.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+      const menuOverlay = document.getElementById('navigation-menu-overlay');
+      const openBtn = document.getElementById('global-menu-open');
+      const closeBtn = document.getElementById('global-menu-close');
+      const closeMenu = () => {
+        if (!menuOverlay) return;
+        menuOverlay.classList.remove('nav-menu-open');
+        setTimeout(() => { menuOverlay.hidden = true; }, 220);
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      };
+      if (openBtn && menuOverlay) {
+        openBtn.addEventListener('click', () => {
+          menuOverlay.hidden = false;
+          requestAnimationFrame(() => menuOverlay.classList.add('nav-menu-open'));
+          openBtn.setAttribute('aria-expanded', 'true');
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (menuOverlay) {
+        menuOverlay.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOverlay && !menuOverlay.hidden) closeMenu();
+      });
+    })();
+
+    (function initUploadMobile() {
+      const samples = [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAob2ApoIdE_fSV_AP5G9DTpI1PkUBJ5GmQ41-TFzfelOXWpSBReNUcKQnEFAwQk_DoPCGsWSQlyrm3fSaQKUZOAakMge7CF93V6gFl2s9r7gwswLKtvAYfcrHcP8yRQTcI3yN9Gz6ZSQff9lZdtAL3ljPuq8Ob6YgegxUeoIxfo2vuPCr_EeD2WOcC25K2IHfzTkw106l0pn-97gDZ0TrcO99g-OhWvsv_oFfwyxDIGYSyommKWRQCgCc', meta: 'IMG_4012_tokyo.jpg · 14.2 MB (3:4)' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDmqeuGfL02quDOwuExPUileB3U74qZaU0WmGZJLtC8FKcmTvDLJewZiptFhnvmWkvsQgjh0Bnt0H6orntIVCrE_i8pBJet5htBOdeDuNGLEL85OYLQu7UFb997xQiar2Mfb14AyJLRvz3QluOpNldbL9PbsDBYtB4P1FQHhII1WVjGwc_Pjh3_McypXDFW1TEkPDQwYpNKLlsTEOBNpqGMirNgKjiUg2vFjm0s7Cm0mwSUPhwWE0bbHg', meta: 'IMG_4018_kyoto.jpg · 16.8 MB (4:3)' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBp0cbkAUHrmUAyOGZHbZZuDCwGl2bxKBmTvgl5G6s_SYAcN5sWXdFNfK_Dd_rUY5_UwYjRrt0gxvbTw2oSjr_njaAg4paBHtrwfSf4Ubkra_juBNBMTPF_aEACC1VbK8nplDYK4N0BvMg0JbjpXH-4_oTYho_tlc_L8YAUxynQLbG92xUluYO4JIPMquR5Y5AMqHb4tjxMbVcHWmZovUFeApgt8GGAuehGutu9BPSluFwZQ17WPt2bUabHYA', meta: 'IMG_4025_naoshima.jpg · 18.1 MB (16:10)' }
+      ];
+      let sampleIdx = 0;
+      const previewImg = document.getElementById('mobile-upload-preview');
+      const metaEl = document.getElementById('mobile-upload-meta');
+      const cycleBtn = document.getElementById('mobile-upload-cycle');
+      const statusEl = document.getElementById('mobile-upload-status');
+      const draftBtn = document.getElementById('mobile-upload-draft');
+      const publishBtn = document.getElementById('mobile-upload-publish');
+
+      if (cycleBtn && previewImg && metaEl) {
+        cycleBtn.addEventListener('click', () => {
+          sampleIdx = (sampleIdx + 1) % samples.length;
+          previewImg.src = samples[sampleIdx].src;
+          metaEl.textContent = samples[sampleIdx].meta;
+        });
+      }
+
+      const showStatus = (msg, published) => {
+        if (!statusEl) return;
+        statusEl.textContent = '';
+        const text = document.createElement('span');
+        text.textContent = msg;
+        statusEl.appendChild(text);
+        if (published) {
+          const links = document.createElement('div');
+          links.className = 'mt-xs flex flex-wrap gap-md';
+          links.innerHTML = '<a href="../artwork-detail-mobile/ArtworkDetailMobile.html?work=042" class="text-accent-red underline underline-offset-4">作品詳細で確認 →</a><a href="../museum-3d-mobile/Museum3DMobile.html?work=042" class="text-dark-on-surface underline underline-offset-4">3D展示室へ →</a>';
+          statusEl.appendChild(links);
+        }
+        statusEl.hidden = false;
+      };
+
+      if (draftBtn) draftBtn.addEventListener('click', () => showStatus('下書きを保存しました（未公開）', false));
+      if (publishBtn) publishBtn.addEventListener('click', () => showStatus('作品を展示室へ公開しました', true));
+    })();
+  </script>
+
+
+</body></html>
